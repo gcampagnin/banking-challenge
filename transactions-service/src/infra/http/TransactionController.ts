@@ -27,9 +27,16 @@ export class TransactionController {
 
   getById = async (req: FastifyRequest, reply: FastifyReply) => {
     const { transactionId } = req.params as { transactionId: string }
-    const data = await this.getByIdUC.exec(transactionId)
-    if (!data) return reply.status(404).send({ error: "Not found" })
-    return reply.send(data)
+		const tx = await this.getByIdUC.exec(transactionId)
+		if (!tx) return reply.status(404).send({ error: "Not found" })
+		return reply.send({
+			id: tx.id,
+			senderUserId: tx.senderUserId,
+			receiverUserId: tx.receiverUserId,
+			amount: tx.amount,
+			description: tx.description,
+			createdAt: tx.createdAt
+		})
   }
 
   listByUser = async (req: FastifyRequest, reply: FastifyReply) => {
