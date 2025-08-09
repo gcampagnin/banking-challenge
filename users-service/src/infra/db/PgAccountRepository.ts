@@ -1,9 +1,6 @@
 import { AccountRepository } from "../../domain/repositories/AccountRepository"
 import { Account } from "../../domain/entities/Account"
-import pgpFactory from "pg-promise"
-
-const pgp = pgpFactory()
-const db = pgp(process.env.DATABASE_URL!)
+import { db } from './pg';
 
 export class PgAccountRepository implements AccountRepository {
 
