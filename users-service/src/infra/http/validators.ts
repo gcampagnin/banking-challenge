@@ -14,3 +14,9 @@ export const userPatchSchema = z.object({
     .object({ branch: z.number().int(), checkingAccount: z.number().int() })
     .optional(),
 })
+
+export const createAccountSchema = z.object({
+  userId: z.string().uuid(),
+  branch: z.coerce.number().int(),
+  checkingAccount: z.coerce.number().int(),
+})

@@ -5,8 +5,9 @@ import multipart from "@fastify/multipart"
 import swagger from "@fastify/swagger"
 import swaggerUI from "@fastify/swagger-ui"
 import { UserController } from "./UserController"
+import { AccountController } from "./AccountController"
 
-export async function registerRoutes(app: FastifyInstance, c: { user: UserController }) {
+export async function registerRoutes(app: FastifyInstance, c: { user: UserController; account: AccountController }) {
   app.withTypeProvider<ZodTypeProvider>()
   app.setSerializerCompiler(serializerCompiler)
   app.setValidatorCompiler(validatorCompiler)
@@ -17,6 +18,7 @@ export async function registerRoutes(app: FastifyInstance, c: { user: UserContro
 
   app.get("/health", c.user.health)
   app.post("/signup", c.user.signUp)
+	app.post("/account", c.account.create)
   app.get("/api/users/:userId", c.user.getById)
   app.patch("/api/users/:userId", c.user.patch)
   app.patch("/api/users/:userId/profile-picture", c.user.updateProfilePicture)
