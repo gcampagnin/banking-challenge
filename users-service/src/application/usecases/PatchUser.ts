@@ -19,10 +19,7 @@ export class PatchUser {
     if (patch.bankingDetails) {
       const existing = await this.accounts.findByUserId(userId)
       if (!existing) throw new AppError("User has no account", 400)
-      // upsert simples reaproveitando create (com ON CONFLICT na infra)
       await this.accounts.create({ props: { id: existing.id, userId, branch: patch.bankingDetails.branch, checkingAccount: patch.bankingDetails.checkingAccount } } as any)
-
-      // publica evento
       const conn = await amqplib.connect(this.mqUrl)
       const ch = await conn.createChannel()
       const ex = "users.events"
